@@ -48,7 +48,16 @@ These tests helped me connect the functions I had learned in class to behavior I
 
 Terminal testing in my Debian VM confirmed external command execution, quoted argument handling, foreground process waiting, reading kernel information, session history logging, invalid command handling, and controlled termination.
 
-*Screen recording to be added.*
+**[Watch the 45-second terminal demonstration](./linux-shell-demo.mp4)**
+
+| Time | Behavior verified |
+| --- | --- |
+| 0:00–0:13 | Launch SimpleShell, execute an external command, and preserve a quoted argument. |
+| 0:13–0:23 | Wait for a foreground child and read system uptime from the proc filesystem. |
+| 0:23–0:32 | Handle an unknown command and reject an invalid exit argument. |
+| 0:32–0:45 | Display recent commands, exit, and inspect the saved command log. |
+
+The formatted-output test shows that quoted text is passed as one argument. Both error tests leave the shell running, and the final file read demonstrates that commands were logged to disk.
 
 ## 5. What I would do differently
 
