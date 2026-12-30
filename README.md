@@ -61,7 +61,14 @@ The formatted-output test shows that quoted text is passed as one argument. Both
 
 ## 5. What I would do differently
 
-*Personal reflection to be added after revisiting the project.*
+If I were to rebuild this project, I would spend more time understanding what happens between entering a command and seeing the result. Revisiting my shell made me realize how many things Bash normally handles that I had taken for granted.
+
+- **Security:** I would restrict the permissions on the command-history file so that other users cannot read potentially sensitive commands. This would let me apply the principle of least privilege to a feature I implemented myself.
+- **Input handling:** I would add more shell expansion features, starting with tilde expansion. While revisiting my project, I tried using `~` in a path and saw an error because my shell passed it literally. That helped me understand how a shell can transform input before passing arguments to another program.
+- **History across sessions:** I would add an option to restore previous command history when the shell starts. The original design focused on session-based history; I would also consider how to protect and manage retained history as part of that change.
+- **Development process:** I would spend more time tracing the parent and child process lifecycle before implementing command execution. Understanding why the parent remains alive while the child runs another program makes the implementation much easier to reason about.
+
+This project gave me a new appreciation for the command line I use every day. I want to carry that understanding into my cybersecurity studies, especially when investigating Linux processes, user activity, and access permissions.
 
 ## 6. Technical skills
 
